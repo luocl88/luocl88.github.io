@@ -1238,6 +1238,7 @@ print(f(5))               # 15
 
 ---
 ## 进阶-面向过程和对象
+### 面向过程和对象
 * 面向过程（手洗）：需要实现一个功能的时候看中的是过程，分析出一个个步骤，并把一个个步骤用一个个函数实现（每一个步骤都要自己亲力亲为）
 * >面向对象（机洗）：需要实现一个功能的时候，着重的是谁帮我去做这件事（偷懒，找别人帮我做）
   >类：对一系列具有同属性和行为的事物的统称，是一个抽象的概念，不是真实存在的事物
@@ -1308,7 +1309,7 @@ class Test:
 te = Test()
 # Test.__init__(te)   # ← 自动调用,你没有写,但 Python 一定会调
 ```
-* 析构函数`__del__()`：删除对象的时候，解释器会默认用`__del__()`方法
+### 析构函数`__del__()`：删除对象的时候，解释器会默认用`__del__()`方法
 ```
   #析构函数__del__()，主要是表示该程序块或者函数已经全部执行结束
 class Person():
@@ -1324,7 +1325,7 @@ print("这是最后一行代码")#正常运行时不会调用__del__(),对象执
 # 被销毁了
 # 这是最后一行代码
 ```
-* 面向对象的三大特性：封装、继承、多态
+### 面向对象的三大特性：封装、继承、多态
   - >封装：指的是隐藏对象中一些不希望被外部访问到的属性或方法(前面有两个下划线)
 ```
 class Person:
@@ -1367,7 +1368,7 @@ man.funa()
 # man.__play()#报错
 # man._Man__play()
 ```
-* 继承：让类和类之间转变为父子关系，之类默认继承父类的属性和方法
+### 继承：让类和类之间转变为父子关系，之类默认继承父类的属性和方法
 > 语法 
 class 类名(父类名)：
 #代码块
@@ -1479,7 +1480,7 @@ class Dog(Animal):#Dog类是派生类：有不同于父类的东西
 #print(dir(object))
 #python3中如果一个类没有继承任何类，则默认继承object类，因此python3都是新类式
 ```
-* 多继承
+### 多继承
 > 1.子类可以拥有多个父类，并且具有所有父类的属性和方法
 ```
 class Father(object):#和class Father():,没有区别，在python3中默认所有类默认就继承 object
@@ -1524,7 +1525,7 @@ print(Child.__mro__)
 ###
 ```
 > 4.多继承的弊端：1.容易引发冲突2.会导致代码设计的复杂度增加
-* 多态：指同一种行为具有不同的表现形式
+### 多态：指同一种行为具有不同的表现形式
 > 1.前提：继承，重写
 > 2.多态性：一种调用方法，不同的执行结果
 ```
@@ -1548,6 +1549,7 @@ test(cat)
 test(dog)
 #test函数传入不同对象，执行不同对象的shout方法
 ```
+### 静态方法，类方法
 * 静态方法：使用@staticmethod来进行修饰，静态方法没有self,cls参数的限制，与类无关，可以转化成函数使用
 ```
 class Person:
@@ -1574,8 +1576,15 @@ Person.sleep()
 ```
 * **总结：**
   ![](../img/python3的学习/2026-10-26-23-29-19.png)
-* __init__()和__new__()
-“重写”的前提
+### ` __init__()和__new__()`
+* `__new__` 是真正“创建对象”的方法，`__init__ `是对象创建好之后“初始化”的方法。
+* 普通类一般只写 `__init__`；继承不可变类型（float、int、str、tuple）时才需要` __new__`，因为它们的值在创建时就固定了,`__init__` 里改不了
+```
+class RoundFloat(float):
+    def __new__(cls, val):
+        print("cls =", cls)
+        return super().__new__(cls, round(val, 1))
+```
 
 重写（override）= 子类定义了和父类同名的方法。
 
@@ -1672,7 +1681,7 @@ print(te02,id(te02))
 > 音乐播放器，一个音乐播放器负责音乐播放的对象只有一个
 > 开发游戏软件，场景管理器
 > 数据库配置，数据库连接池的设计
-* 魔法方法：__XX__()的函数就叫做魔法方法，具有特殊功能的函数
+### 魔法方法：__XX__()的函数就叫做魔法方法，具有特殊功能的函数
 >1.`__doc__()`:类的描述信息
 ```class Person:
     """ 人类---类,函数的描述信息"""#只能用多行注释
@@ -1703,7 +1712,7 @@ a = A()
 print(a)#<__main__.A object at 0x10b400590>
 a()#这是一个__call__函数
 ```
-* 文件的基础操作
+### 文件的基础操作
 > 文件就是储存在某种长期储存设备上的一段数据
 > 文件操作：打开文件--》读写文件--关闭文件
 > 文件对象方法：
@@ -1736,7 +1745,7 @@ print(pos2)#移动后所在位置，0
 print(f.read())#Hello World
 f.close()
 ```
-* with open:代码执行完，系统自动调用f.close(),可以忽略文件关闭步骤
+### with open:代码执行完，系统自动调用f.close(),可以忽略文件关闭步骤
 ```
 with open("text.txt","w+") as f:#f是文件对象
     f.write("Hello World")
@@ -1754,7 +1763,7 @@ with open('/Users/luochangli/Pictures/图库原图备份/樱色祢豆子.jpeg','
 with open('/Users/luochangli/python-practice/图片.jpeg','wb') as f1:
     f1.write(img)
 ```
-* 目录常用操作：
+### 目录常用操作：
 > 导入模块：import os
 >>1. 文件重命名os.rename('旧名字'，'新名字')
 >>2. 删除文件 os.remove('文件名')
@@ -1763,10 +1772,580 @@ with open('/Users/luochangli/python-practice/图片.jpeg','wb') as f1:
 >>5. 获取当前目录os.getcwd()
 >>6. 获取目录列表os.listdir()
 >>6. 获取上一级目录列表os.listdir(“../”)
-* 迭代器
+### 迭代器Iteror:可以记住遍历位置的对象；在上次停留的位置去做一些事情
+>1. 可迭代对象：迭代（遍历）
+>2. 条件：对象实现了__inter__（)并且这个方法返回了迭代对象
+>3. for循环的工作原理：先通过__iter__()获取可迭代对象的迭代器，然后对获取到的迭代器不断调用__next__（）方法来获取下一个字并将其赋值给变量i
+>4. isinstance():判断一个对象是否是可迭代对象或者可迭代对象是一个已知的数据类型
+```
+#isinstance(o,t),o:对象；t:类型，可以是直接或间接类名，基本类型或者元组
+from _collections_abc import Iterable#导入模块
+print((isinstance('123',Iterable)))
+```
+```
+# #isinstance(o,t),o:对象；t:类型，可以是直接或间接类名，基本类型或者元组
+# from _collections_abc import Iterable#导入模块
+# print((isinstance('123',Iterable)))
+li = [1,2,3]
+# li2 = iter(li)
+li2 = li.__iter__()
+# print(li2)
+# print(next(li2))
+# print(next(li2))
+# print(next(li2))
+# print(next(li2))#取完对象后，在使用next（）会引发StopIteration异常
+#method2
+print(li2)
+print(li2.__next__())
+print(li2.__next__())
+print(li2.__next__())
+#步骤：
+#1.iter()调用对象的__iter__(),并把__iter__()方法的返回结果作为自己的返回值
+#2.next()调用对象的__next__(),一个个取元素
+#3.所有元素都取完了，__next__()将引发StopIteraton异常
+```
+### 可迭代对象Iterable和迭代器Iterator
+  - 凡是可以作用与for()循环的都属于可迭代对象
+  - 凡是可以作用于next()的都是迭代器
+```
+from _collections_abc import Iterable,Iterator
+name = 'xiaohua'
+print(isinstance(name,Iterable))# True
+print(isinstance(name,Iterator))#False
+name2 = iter(name)#把name转化为迭代器对象
+print(isinstance(name2,Iterator))#True
+print(isinstance(name2,Iterable))#True
+#总结：
+#可迭代对象可以通过iter()转化成迭代器对象
+#如果一个对象拥有__iter__(),是可迭代对象， 并且拥有__next__()，是迭代器对象
+#dir():查看对象中的属性和方法
+```
+* 迭代器协议：对象必须提供一个next方法，执行该方法要么就返回迭代中的下一项，要么就引发StopIteration异常，来终止迭代
+* 自定义迭代器类：
+  - 两个特性：`__iter__()和__next__()`
+* 生成器 generator：python中一边循环一边计算的机制
+   - 生成器表达式：讲列表推导器的[]改成()
+   - 生成器函数：python中使用了yield关键字的函数就称之为生成器函数
+   > yiled的作用：
+   > 1. 类似return，将指定值或者多个值返回给调用者
+   > 2. yield语句一次返回一个结果，在每个结果中间，挂起函数，执行next()，在重新挂起起点继续往下执行。是函数中断，并保存中断状态
+```
+gen = (5*i for i in range(10))
+print(gen)
+print(type(gen))
+print(next(gen))
+print(next(gen))
+```
+
+```
+def gen2(n):
+    li = []
+    # for i in range(n):
+    #     li.append(i)
+    a = 0
+    while a < n:
+        li.append(a)
+        yield a
+        # li.append(a)
+        a += 1
+    print(li)
+print(gen2(5))
+for i in gen2(5):
+    print(i)
+```
+![](../img/python3的学习/2026-11-03-16-22-50.png)
+### 线程：
+> 1. 多任务
+> 2. 多线程
+>>1. 线程和进程
+>>>1. 线程：是cpu调度的基本单位，每一个进程至少会有一个线程，这个线程通常就是我们所说的主线程
+```
+import threading
+import time
+
+def job(name, seconds):
+    print(name, "开始")
+    time.sleep(seconds)
+    print(name, "结束")
+
+tasks = [
+    ("烧水", 5),
+    ("洗杯子", 2),
+    ("拿茶叶", 1),
+]
+
+start = time.time()
+
+threads = []
+for name, seconds in tasks:
+    t = threading.Thread(target=job, args=(name, seconds))
+    threads.append(t)
+    t.start()      # 启动线程
+
+for t in threads:
+    t.join()       # 等这个线程结束
+
+print("总耗时：", round(time.time() - start, 1), "秒")
+```
+==注意==:![](../img/python3的学习/2026-11-03-18-25-19.png)
+
+>>>2. 是操作系统进行资源分配的基本单位，每打开一个程序就至少会有一个进程import 
+>>>一个进程默认一个线程，进程力面可以创建多个线程，线程是依附在进程里面的，没有进程就没有线程
+threading, time
+```
+def task():
+    time.sleep(1)
+
+start = time.time()
+for _ in range(3):
+    task()
+print("串行:", round(time.time() - start, 2), "秒")    # ≈3 秒
+
+start = time.time()
+ts = [threading.Thread(target=task) for _ in range(3)]
+for t in ts: t.start()
+for t in ts: t.join()
+print("多线程:", round(time.time() - start, 2), "秒")  # ≈1 秒
+```
+- 资源共享：几个线程用的是同一份数据（同一块内存、同一个全局变量、同一个文件）
+- 资源竞争：几个线程同时改这份数据，谁先谁后不确定，结果就可能出错
+```
+import threading
+import time
+a = 0
+b = 1000000
+def add():
+    global a
+    for i in range (b):
+        a += 1
+    print("first add",a)
+def add2():
+    global a
+    for i in range (b):
+        a += 1
+    print("second add",a)
+# add()
+# add2()
+if __name__ == "__main__":
+    a1 = threading.Thread(target=add)
+    a2 = threading.Thread(target=add2)
+    a1.start()
+    a2.start()
+#a是那个被竞争的资源，线程1和线程2都要修改a，但是某一瞬，线程1修改了a（5000--》5001），但是线程2慢了半拍没反应过来，以为a还是（5000--〉5001），
+```
+* 解决方法：互斥锁：对共享数据进行锁定，保证多个线程访问共享数据后不会出现数据报错问题：保证同一时刻只能一个线程去操作
+```
+import threading
+from threading import Lock#导入模块
+import time
+lock = Lock()#创建互斥锁
+a = 0
+b = 1000000
+def add():
+    #上锁
+    lock.acquire()
+    global a
+    for i in range (b):
+        a += 1
+    print("first add",a)
+    #解锁
+    lock.release()
+def add2():
+    lock.acquire()
+    global a
+    for i in range (b):
+        a += 1
+    print("second add",a)
+    lock.release()
+# add()
+# add2()
+if __name__ == "__main__":
+    a1 = threading.Thread(target=add)
+    a2 = threading.Thread(target=add2)
+    a1.start()
+    # a1.join()
+    a2.start()
+```
+### 进程
+* 进程 = 程序的一次执行。
+* 程序是硬盘上的静态文件（像菜谱），进程是它被装载进内存、跑起来之后的样子（像照着菜谱做菜的全过程）。菜谱可以复印很多份，同一个程序也可以同时有多个进程，比如你开两个终端各跑一个 python，那就是两个独立进程。
+* ![](../img/python3的学习/2026-11-07-20-58-23.png)
+* >2.三种基本状态
+  >-就绪（Ready）：一切就绪，只缺 CPU，在就绪队列里排队。
+>运行（Running）：占着 CPU 正在执行。
+> 阻塞（Blocked）：在等某个事件，比如等键盘输入、等磁盘读完、等网络数据。这时候就算把 CPU 给它也没用。
+* 语法结构：
+  - multiprocessing模块提供了Process类代表进程对象
+  - process类参数
+  >1. target:执行的目标任务名，即子进程要执行的任务
+  >2. args:以元组形式传参
+  >3. kwargs:以字典形式穿参数
+  - 常用方法：
+  >1. start():开启子进程
+  >2. is_alive():判断子进程是否活着，存活返回True，死亡返回False
+  >3. jion():主进程等待子进程结束
+  >4. p.daemon = 布尔值，守护进程，等于True：主进程执行完毕后，子进程也关闭；等于False：设置非守护进程，主进程等待子进程，子进程执行完毕后，主进程才结束
+  - 常用属性：
+  >1. name:当前进程的别名，默认Process-N
+  >2. pid:当前进程编号
+```
+  from multiprocessing import Process
+import os
+def sing():
+    print("sing")
+    print(os.getpid())
+    print(os.getppid())#当前py文件的进程编号
+def dance():
+    print("dance")
+    print(os.getpid())
+    print(os.getppid())
+if __name__ == "__main__":
+#创建子进程
+    p1 = Process(target=sing,name="p1")
+    p2 = Process(target=dance,name="p2")
+#开启
+    p1.start()
+    p2.start()
+#访问name属性
+    print("p1:",p1.name)
+    print("p2:",p2.name)
+    print(os.getppid())#pycharm软件的进程编号
+# #查看子进程的进程编号
+#     print("p1.pid:",p1.pid)
+#     print("p2.pid:",p2.pid)
+```
+* **进程间不共享全局变量**
+* 进程间的通信：
+   - 队列：队列是进程之间的“传送带”
+   - 在子进程里改一个变量、往一个列表里加东西，父进程看不到 —— 两边各有一份。想传数据，就得用 multiprocessing.Queue：一个进程往里放，另一个进程从里取。
+* 三大模试：
+  - fork：“拷贝”，通过原来的进程创建新的子进程会考呗原来的子进程
+  - spawn：创建子进程，让子进程执行功能，会创建python解释器，让这个解释器去完成.
+  - forkspawn：在代码运行之前，会创建一份子进程，在进程里创建线程，这就是一份模版
+* 进程之间数据共享
+  - Queues：Queue 不是“共享变量”，它更像一条跨进程的传送带：子进程把数据放上去，主进程从另一头取走。
+```
+import multiprocessing
+def task(q):
+    for i in range(10):
+        q.put(i)
+if __name__ == '__main__':
+    queue = multiprocessing.Queue()          # 主进程创建一条传送带
+    p = Process(target=task, args=(queue,))  # 把传送带的“入口”交给子进程
+    p.start()
+    p.join()                                 # 等子进程放完
+    print(queue.get())                       # 主进程从传送带上取
+```
+- manager:专门开一个“管理员进程”，把共享数据放在它那里；其他进程拿到的只是“遥控器”（代理），通过遥控器读写同一份数据
+```
+import multiprocessing
+from multiprocessing import Process,Manager
+def f(d,l):
+    d[1] = '1'
+    d[2] = '2'
+    d[0.25] = 'None'
+    l.append(666)
+if __name__ == '__main__':
+    with Manager() as manager:
+        d = manager.dict()
+        l = manager.list()#主进程把字典和列表交给管理员
+        p = multiprocessing.Process(target=f,args=(d,l))
+        p.start()
+        p.join()
+        print(d)
+```
+### 协程
+* 协程：单线程下的开发，又叫微线程
+* 注意：线程和进程的操作是由程序触发系统接口，最后的执行者是系统，协程的操作则是程序员
+* 实现：
+  - greenlet,早期模块
+```
+  from greenlet import greenlet
+def func1():
+    print("1")
+    gr2.switch()
+    print("2")
+    gr2.switch()
+
+def func2():
+    print("3")
+    gr1.switch()
+    print("4")
+    gr1.switch()
+gr1 = greenlet(func1)#生成了一个特殊的对象
+gr2 = greenlet(func2)
+
+gr1.switch()#直接跳到func1里去执行
+gr2.switch()
+```
+  - yield,关键字
+  - asyncio装饰器
+  ```
+  import asyncio
+
+@asyncio.coroutine
+def func1():
+    print("1")
+    yield from asyncio.sleep(2)
+    print("2")
+
+@asyncio.coroutine
+def func2():
+    print("3")
+    yield from asyncio.sleep(2)
+    print("4")
+
+task = [
+    asyncio.ensure_future(func1()),
+    asyncio.ensure_future(func2())
+]
+loop = asyncio.get_event_loop()
+loop.run_until_complete(asyncio.wait(task))
+#遇到io阻塞自动切换
+```
+```
+第一行：拿事件循环
+
+event loop（事件循环）就是 asyncio 的“调度中心”：它负责在多个任务之间来回切换——A 任务一 sleep，它就切去跑 B，谁醒了再切回来。
+
+asyncio.get_event_loop() 就是去拿当前线程的这个调度中心对象。拿到之后，后面才能用它来跑任务。
+
+第二行：启动调度中心，跑完指定的事
+
+loop.run_until_complete(X) 的意思是：
+
+▎ 启动事件循环，一直运行，直到 X 这件事完成为止，然后停下来。
+
+X 必须是一个“可等待对象”（协程、Future 或 Task）。这里传的是 asyncio.wait(task)。
+
+asyncio.wait(task) 又是什么？
+
+task 是你上面用 ensure_future 建好的任务列表：
+
+task = [
+    asyncio.ensure_future(func1()),
+    asyncio.ensure_future(func2())
+]
+
+asyncio.wait(task) 会返回一个“等这一批任务全部完成”的协程。所以整句连起来就是：
+
+▎ 启动事件循环，等 func1、func2 两个任务都跑完，再停。
+
+它其实会返回 (done, pending) 两个集合（已完成、未完成），但这里没接收，直接丢掉了。
+```
+```
+
+1. func1() 只是创建了一个协程对象，函数体还没执行；
+2. ensure_future(...) 把它包装成 Task，排进事件循环的队列；
+3. run_until_complete 启动循环：
+   - 跑 func1：打印 1，遇到 yield from asyncio.sleep(2)，挂起；
+   - 切去跑 func2：打印 3，也挂起；
+   - 2 秒后两个都醒，分别打印 2、4；
+   - 所有任务完成，asyncio.wait 结束，循环停下。
+
+所以输出是 1 3（立刻），2 秒后 2 4，总耗时约 2 秒——两个 sleep 是重叠的，不是 4 秒。
+```
+这些都是之前的写法，现在用不来了
+==现在==
+```
+import asyncio
+
+async def func1():
+    print("1")
+    await asyncio.sleep(2)
+    print("2")
+
+async def func2():
+    print("3")
+    await asyncio.sleep(2)
+    print("4")
+
+async def main():
+    tasks = [asyncio.create_task(func1()), asyncio.create_task(func2())]
+    done, pending = await asyncio.wait(tasks)
+    print("done:", len(done), "pending:", len(pending))
+
+asyncio.run(main())
+```
+
+  - async，await关键字
+* gevent:遇到io操作时，会自动切换，属于主动式切换
+  - 注意：文件命名不要和第三方模块重名
+* 应用场景：1。如果一个线程里面的io操作（文件操作，网络请求（比较多的时候，可以用协程（input/output）2.适合高并发处理
+* 协程和异步：
+  
+### GIL锁：
+- 全局解释器锁，是CPython解释器特有的玩意，让一个进程中同一时刻只能有一个线程可以被cpu调用 
+  - 计算型操作：需要利用cpu的多核优势-->用多进程
+  - IO操作：文件操作，网络等-->多线程
+### 继承和包装的区别
+* 相同：两者都能“用到另一个东西的功能”
+* 不同： 继承是 is-a（是一种）：SmartPhone 是一种 Phone
+  包装是 has-a（有一个）：PhoneCase 里装着一部 Phone，但壳子本身不是手机
+```
+class Phone:
+    def call(self):
+        print("打电话")
+
+# 继承：is-a
+class SmartPhone(Phone):
+    pass
+
+sp = SmartPhone()
+sp.call()            # ✓ 自动拥有父类方法
+print(isinstance(sp, Phone))   # True，智能手机“是”手机
 
 
+# 包装：has-a
+class PhoneCase:
+    def __init__(self, phone):
+        self.__phone = phone       # 只是存了一部手机，没有继承
 
+    def __getattr__(self, name):   # 缺什么，转给手机
+        return getattr(self.__phone, name)
 
+case = PhoneCase(Phone())
+case.call()          # ✓ 能用，但是通过 __getattr__ 转发
+print(isinstance(case, Phone))  # False，壳子“不是”手机
+```
+==关键区别==：SmartPhone 不用写任何转发代码，call 是继承来的
+PhoneCase 如果删掉`__getattr__，case.call() `立刻报错——光把手机装进去，不会自动获得手机的方法
 
+`self.__phone = phone `只做了一件事：保存一个引用。真正让` case.call() `能用的是 `__getattr__` 的转发。
+### 装饰器和包装的联系
+* 装饰器是给“函数/类”套壳的语法；包装类是给“对象”套壳的通用做法
+  - 装饰器：给函数穿衣服/装外挂。核心还是原函数，外挂是你在外面写的。
+  - 包装：给对象请助理。核心是被包装对象，助理自己也会点东西，不会的就转给老板。
+### 正则基础
+* 正则表达式（regex）：是一套用来描述文本规则的字符串，专门用来在一大段文字里：匹配、查找、筛选、替换、校验内容。相当于给电脑写一个 “文字模板”，让电脑自动识别符合模板的文字。
+* 挺重要的，github上搜开源的项目跟着敲
+* 步骤：
+  - 1. 导入re模块
+  - 2.使用match方法进行匹配操作，re.match能匹配出以xxx开头的字符串，若为匹配成功返回none。match从开始位置匹配，匹配不到就没有，且匹配的是表达式整体
+  - 3.若匹配成功，用group（）提取数据
+* 匹配当个字符
+  ![](../img/python3的学习/2026-11-13-14-29-23.png)
+```
+import re
+#re.match(pattern,string,flags)#pattern:匹配的正则表达式，string：要匹配的字符串
+res = re.match("luo",'luochangli')#实例化了一个match对象，re模块里的match类，实例化了
+print(type(res))
+print(re.findall("luo",'luochangli'))
+print(res.group())
+```
+* 匹配多个字符
+  - `*`匹配前一个字符出现0次和无限次，即可有可无
+  - +匹配前一个字符出现一次或无限次，即至少有一次
+  - ？匹配前一个字符出现一次或零次
+  - {m}匹配前一个字符出现m次
+  - {m,n},匹配前一个字符从m次到n次
+```
+import re
+# res = re.match(r'\d*',"13445luochangli")
+# print(res.group())
+# # res = re.match(r'\d+',"luochangli")
+# # print(res.group())
+# res = re.match(r'\d?',"1234luochangli")
+# print(res.group())
+res = re.match(r'\d{2,3}',"2143luochangli")#在合理范围内取最大
+print(res.group())
+```
+* 匹配开头和结尾
+  - 1. `^`:白哦事宜...开头；表示...取反,在中括号中表示不匹配
+  - 2. `$`:匹配字符结尾
+* 匹配分组
+  - 1. 匹配左右任意一个表达式： `res = re.match('ac')`
+  - 2. (ab),将括号中字符作为一个分组
+  - 3. \num,匹配分组num匹配到的字符串
+  - 4. (?P<name>)分组起名
+  - 5. (?P=name)引用别名为name分组匹配的字符串
+```
+import re
+# res = re.match(r'\w*@(163).com','123@163.com')
+# print(res.group())
+res = re.match(r'<(?P<l1>\w*)>\w*</(?P=l1)>','<html>login</html>')
+print(res.group())
+```
+* **高级用法**：
+   - 1.search():扫描整个字符串并返回第一个成功匹配的对象，如果匹配失败，就返回None
+   - 2.findall():从头到尾匹配，找到所有匹配成功的数据，返回一个列表
+```
+import re
+res = re.search(r'\d',"luochangli0221")#search 从位置 0 开始试：第一个字符是 l，不是数字，但 \d* 允许「0 个数字」，所以在位置 0 就以空匹配成功了。
+print(res.group())
+res1 = re.findall(r'\d',"luochangli0221")
+print(res1)
+```
+* sub(pattern,repl,string,count):
+  - 1.pattern：正则表达式（代表需要被替换的旧内容）
+  - 2.repl： 新内容
+  - 3.string：字符串
+  - 4.count:制定替换次数
+* split(pattern,string,maxsplit,flags)
+   - 1.maxsplit:指定最大分割次数
+   -  flags：正则选项，如 re.IGNORECASE
+1. maxsplit 默认 0 表示全部切，不是“不切”。maxsplit=1 只切一刀，最多得到两段：
+```
+re.split(r'\s+', 'a b c d', maxsplit=2)   # ['a', 'b', 'c d']
+```
+2.. 分隔符本身不会出现在结果里；但模式里带捕获分组时，分组匹配到的分隔符会被塞进结果：
+```
+re.split(r'(\d+)', 'abc123def456')   # ['abc', '123', 'def', '456', '']
 
+另外，字符串开头/结尾正好是分隔符时，结果里会出现空字符串：
+
+re.split(',', ',a,b,')   # ['', 'a', 'b', '']
+```
+### 贪婪与非贪婪
+* 1.贪婪匹配（默认）：在满足匹配时，匹配尽可能长的字符串
+* 2.非贪婪匹配：在满足匹配时，尽可能匹配短的字符串，使用？来表示非贪婪匹配
+
+### os模块
+* 作用：用于和操作系统进行匹配
+* 通用操作：
+  - 1. 获取平台信息
+  - 2. 对目录进行操作
+  - 3. 判断操作
+ > 1. os.name ：指示正在进行的工作平台（返回操作系统类型）
+  > 2. os.getenv(环境变量名称)，读取环境变量
+  > 3. os.path.split():把目录名和文件名分离，以元组的形式接收，第一个元素是目录路径(os.path.dirname())，第二个元素是文件名(os.path.basename()),要用原生字符串取消转义
+  > 4. os.path.exist():判断路径（文件或目录）是否存在，存在返回True，不存在返回False
+  > 5. os.path.isfile():判断是否存在文件
+  > 6. os.path.isdir():判断目录是否存在
+  > 7. os.path.abspath():获取当前路径下的绝对路径
+  > 8. os.path.isabs():判断是否为绝对路径
+
+### sys模块
+* 作用：负责跟python解释器的交互
+* 1. sys.getdefaultencoding():获取系统默认编码方式
+* 2. sys.path:获取环境变量路径，跟解释器有关,以列表的形式返回，第一项爱你当前所在的工作目录
+* 3. sys.platform:获取操作系统平台名称
+* 4. sys.version:获取python解释器的版本信息
+
+### time模块
+![](../img/python3的学习/2026-11-20-15-08-33.png)
+* 三种时间表示
+  - 时间戳（timestamp）
+  - 格式化时间字符串（format time）
+  - 时间元组（strut_time）
+* 1. time.sleep()：延时操作，以秒为单位
+* 2. time.time()：获取当前时间戳：以秒计算，从1970年1月1日00：00:00开始到现在的时间差，返回的是浮点型
+* 3.time.localtime():将一个时间戳转化为当前时区的struct_time,九个元素
+* 4. time.asctime():获取系统当前位置时间
+* 5. time.ctime()：获取系统当前时间，把时间戳转换成固定的字符串表达式
+  
+### loggin模块
+* 作用：用于记录日志信息
+* 日志的作用
+  - 1. 程序调试
+  - 2. 了解软件程序运行是否正常
+  - 3.软件程序运行故障分析与问题定位
+  ![](../img/python3的学习/2026-11-20-15-29-57.png)
+  ==注意==：前四种可以运行，loggin只会显示级别大于等于warnning的
+
+### random模块
+* 作用：用于实现各种分布的伪随机数生成器，可以根据不同的实数分布来随机生成值
+* random.random():产生大于0且小于1之间的小数
+* random.uniform():产生指定范围的随机小数
+* random.randint():产生指定范围内的随机整数，包括开头和结尾
+* random.randrange(start,stop,[step]):产生start，stop范围内的整数，包含开头不包含结尾，step：制定随机产生的步长，随机选择一个数据
